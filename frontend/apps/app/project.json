@@ -1,0 +1,61 @@
+{
+  "name": "app",
+  "projectType": "application",
+  "sourceRoot": "frontend/apps/app/src",
+  "prefix": "app",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:browser",
+      "options": {
+        "outputPath": "dist/apps/app",
+        "index": "frontend/apps/app/src/index.html",
+        "main": "frontend/apps/app/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "frontend/apps/app/tsconfig.app.json",
+        "assets": ["frontend/apps/app/src/assets"],
+        "styles": ["frontend/apps/app/src/styles.css"]
+      },
+      "configurations": {
+        "production": {
+          "fileReplacements": [
+            {
+              "replace": "frontend/apps/app/src/environments/environment.ts",
+              "with": "frontend/apps/app/src/environments/environment.prod.ts"
+            }
+          ]
+        },
+        "local": {
+          "fileReplacements": [
+            {
+              "replace": "frontend/apps/app/src/environments/environment.ts",
+              "with": "frontend/apps/app/src/environments/environment.local.ts"
+            }
+          ]
+        }
+      }
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "options": {
+        "buildTarget": "app:build",
+        "port": 4300,
+        "proxyConfig": "frontend/proxy.conf.json"
+      },
+      "configurations": {
+        "local": {
+          "buildTarget": "app:build:local"
+        },
+        "production": {
+          "buildTarget": "app:build:production"
+        }
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "frontend/apps/app/jest.config.ts",
+        "passWithNoTests": true
+      }
+    }
+  }
+}

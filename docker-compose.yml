@@ -1,0 +1,34 @@
+version: "3.8"
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: template-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: app_db
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      # Optional env to customize on developer machine:
+      # MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-}
+      # MYSQL_USER: ${DB_USERNAME:-root}
+      # MYSQL_PASSWORD: ${DB_PASSWORD:-}
+    ports:
+      - "3306:3306"
+    command: [
+      "--default-authentication-plugin=caching_sha2_password",
+      "--character-set-server=utf8mb4",
+      "--collation-server=utf8mb4_unicode_ci"
+    ]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - ./docker-data/mysql:/var/lib/mysql
+    networks:
+      - appnet
+
+networks:
+  appnet:
+    driver: bridge

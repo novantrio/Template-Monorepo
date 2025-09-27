@@ -1,0 +1,49 @@
+# Root ignores
+.DS_Store
+
+# Node / pnpm
+node_modules/
+pnpm-lock.yaml
+
+# Nx / Angular
+dist/
+tmp/
+.angular/
+.nx/
+frontend/dist/
+frontend/tmp/
+
+# VSCode/JetBrains
+.vscode/
+.idea/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Backend (Gradle / Spring Boot)
+backend/build/
+backend/out/
+.gradle/
+build/
+out/
+backend/.env
+
+# Frontend env
+frontend/.env
+frontend/apps/app/src/environments/environment.local.ts
+
+# Docker
+docker-data/
+.env
+
+# Java
+*.class
+
+# Coverage
+coverage/
+frontend/coverage/
+backend/coverage/
+run.md

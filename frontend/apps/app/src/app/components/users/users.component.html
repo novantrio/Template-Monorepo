@@ -1,0 +1,13 @@
+<section class="hello">
+  <h2>Backend Hello</h2>
+  <p>{{ helloMessage }}</p>
+</section>
+
+<section class="users">
+  <h2>Users</h2>
+  <ul>
+    <li *ngFor="let u of users">
+      <strong>{{ u.username }}</strong> — {{ u.email }}
+    </li>
+  </ul>
+</section>
